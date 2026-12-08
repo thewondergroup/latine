@@ -103,7 +103,7 @@ def VID(name, P='', eager=False, cls=''):
 
 # ---------------------------------------------------------------- chrome
 NAV_L = [('the-restaurant', 'The Restaurant'), ('our-menu', 'Menus'), ('private-dining-room', 'Private Dining'), ('christmas', 'Christmas')]
-NAV_R = [('portfolio-gallery', 'Gallery'), ('about-us', 'About')]
+NAV_R = [('new-year', 'New Year'), ('portfolio-gallery', 'Gallery'), ('about-us', 'About')]   # New Year sits right of the logo: five links on the left wrap on laptop screens
 
 ALT = {
  'dining-room': 'The dining room and marble crudo bar at Latine Mayfair',
@@ -716,7 +716,7 @@ def menu_ld():
 
 def menus(P):
     EXTRA_LD.append(menu_ld())
-    tabs = [('carte', 'À la carte'), ('lunch', 'Set lunch'), ('desserts', 'Desserts'), ('cocktails', 'Cocktails'), ('wine', 'Wine'), ('bar', 'Spirits &amp; more'), ('christmas-menu', 'Christmas')]
+    tabs = [('carte', 'À la carte'), ('lunch', 'Set lunch'), ('desserts', 'Desserts'), ('cocktails', 'Cocktails'), ('wine', 'Wine'), ('bar', 'Spirits &amp; more'), ('christmas-menu', 'Christmas'), ('new-year-menus', 'New Year')]
     return phero(P, 'photos/ribeye.jpg', 'Menus · Latine Mayfair', 'Precision,<br>with <em>passion</em>',
         'Rooted in French technique, inspired by Latin America. Crudo and seafood, plates from the grill, a cocktail list built around Latin spirits and a cellar of great houses and new discoveries.',
         btn_book() + '<a class="btn btn-line" href="#carte">Explore the menus</a>') + f"""
@@ -769,7 +769,14 @@ def menus(P):
   <div class="mhead"><p class="eyebrow rv">Christmas 2026</p><h2 class="rv d1">The festive <em>menu</em></h2>
   <p class="rv d2">Served through the festive season in the restaurant and for private parties in El Cielo.</p></div>
   {christmas_menu(P)}
-  <div style="text-align:center;margin-top:50px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap" class="rv">{btn_book('btn-solid', 'Book a festive table')}<a class="btn btn-line" href="{P}christmas/#enquire">Plan a Christmas party</a><a class="btn btn-line" href="{P}new-year/">New Year menus</a></div>
+  <div style="text-align:center;margin-top:50px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap" class="rv">{btn_book('btn-solid', 'Book a festive table')}<a class="btn btn-line" href="{P}christmas/#enquire">Plan a Christmas party</a></div>
+</section>
+
+<section class="mpage xmas-m" id="new-year-menus" style="border-top:1px solid rgba(217,196,154,.18)">
+  <div class="mhead"><p class="eyebrow rv">New Year</p><h2 class="rv d1">The New Year <em>menus</em></h2>
+  <p class="rv d2">Two festive menus for New Year. Add six oysters to either for £26.</p></div>
+  {newyear_menus(P)}
+  <div style="text-align:center;margin-top:50px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap" class="rv">{btn_book('btn-solid', 'Book a table')}<a class="btn btn-line" href="{P}new-year/#enquire">Enquire for a group</a></div>
 </section>
 """
 
