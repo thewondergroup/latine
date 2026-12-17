@@ -59,7 +59,7 @@ def promo_popup(P):
       <p class="eyebrow">Friday 25 December</p>
       <h2 id="pop-t">Open on<br><em>Christmas Day</em></h2>
       <svg class="orn" viewBox="0 0 84 14" fill="none" stroke="currentColor" stroke-width=".8"><path d="M0 7h34M50 7h34"/><path d="M42 1l6 6-6 6-6-6z"/></svg>
-      <p class="pop-p">Join us for Christmas Day in Mayfair. Book your table online or call <a href="tel:+442038873126">020 3887 3126</a>.</p>
+      <p class="pop-p">Join us for Christmas Day in Mayfair, à la carte or with our Christmas menu. Book your table online or call <a href="tel:+442038873126">020 3887 3126</a>.</p>
       <div class="pop-b"><a class="btn btn-gold" href="{book}" target="_blank" rel="noopener" data-pop-cta="book">Book Christmas Day</a><a class="btn btn-line" href="{P}christmas/" data-pop-cta="christmas">Christmas at Latine</a></div>
     </div>
   </div>
@@ -202,7 +202,7 @@ def nav(P, active):
     cur_i = next((i for i, (u, _, _) in enumerate(MO) if u.strip('/') == active or (u == '' and active == 'home')), 0)
     mo_imgs = ''.join(f'<img src="{P}images/{im}" alt="" data-i="{i}"{" class=\"on\"" if i == cur_i else ""} loading="lazy">' for i, (_, _, im) in enumerate(MO))
     mo_links = ''.join(f'<a href="{(P + u) or './'}" data-i="{i}" style="--i:{i}"{" class=\"cur\"" if (u.strip("/") == active or (u == "" and active == "home")) else ""}><span class="mo-n">{["i","ii","iii","iv","v","vi","vii","viii"][i]}.</span><span class="mo-t">{t}</span></a>' for i, (u, t, _) in enumerate(MO))
-    return f'''<div class="festive-bar"><span class="star">✦</span><span class="hide-s">Christmas &amp; New Year at Latine · Festive dining &amp; private parties · </span>Now booking <a href="{P}christmas/">Christmas</a><a href="{P}new-year/">New Year</a></div>
+    return f'''<div class="festive-bar"><span class="star">✦</span><span class="hide-s">Open on Christmas Day · À la carte or our Christmas menu · </span>Now booking <a href="{P}christmas/">Christmas Day</a><a href="{P}new-year/">New Year</a></div>
 <nav class="nav" id="nav">
   <div class="left" style="display:flex;align-items:center">
     <button class="burger" aria-label="Open menu" id="burger"><span></span><span></span><span></span></button>
@@ -824,27 +824,49 @@ def private(P):
 '''
 
 # ---------------------------------------------------------------- CHRISTMAS
+def alacarte_card(P):
+    """A short selection from the à la carte menu, shown beside the Christmas set menu."""
+    food = {i['name']: i for s in MJ('food') for i in s['items']}
+    pick = [('Crudo', [('TIRADITO DE THON', 'Tiradito de thon'), ('CEVICHE DE CREVETTES ROUGES', 'Ceviche de crevettes rouges'), ('STEAK TARTARE', 'Steak tartare')]),
+            ('Starters', [('ESCARGOTS', 'Escargots'), ('CROQUETTES DE CANARD x4', 'Croquettes de canard')]),
+            ('Mains', [('MAGRET DE CANARD', 'Magret de canard'), ('FILET DE BŒUF 200g', 'Filet de bœuf'), ('LOUP DE MER', 'Loup de mer')])]
+    secs = ''.join(f'<div class="xm-sec"><h4 class="xm-h">{t}</h4>' + ''.join(
+        f'<div class="xm-i"><h5>{esc(label)}</h5><p>{esc(food[k]["desc"])}</p></div>' for k, label in items if k in food) + '</div>' for t, items in pick)
+    return f"""<div class="xm-card rv">
+      <p class="eyebrow">Christmas Day</p>
+      <h3>À la carte</h3>
+      <p class="xm-add">Order as you like from our menu</p>
+      {ORN}
+      {secs}
+      <p class="xm-note">A selection from our à la carte menu.</p>
+      <p style="margin-top:26px"><a class="btn btn-solid" href="{P}our-menu/">See the full menu</a></p>
+      <p class="xm-foot">All prices include VAT. A discretionary 13.5% service charge will be added to your bill.</p>
+    </div>"""
+
 def christmas(P):
     xm = MJ('christmas')
     xbook = f'<a class="btn btn-gold" href="{XMAS_BOOK}" target="_blank" rel="noopener">Book Christmas Day</a>'
     return phero(P, '2026/09/PDR1-scaled.jpg', 'Open Christmas Day · 25 December', 'Christmas Day in Mayfair,<br><em>by candlelight</em>',
-        'Leave the cooking to us this year. Latine is open on Christmas Day, with French technique, Latin warmth and Champagne on the table.',
-        xbook + '<a class="btn btn-line" href="#menu">See the Christmas menu</a>', cls='dark') + f'''
+        'Leave the cooking to us this year. Order from our à la carte menu or choose the Menu Gran Latine, and make Christmas Day as relaxed or as festive as you like.',
+        xbook + '<a class="btn btn-line" href="#menu">See the menus</a>', cls='dark') + f'''
 <section class="sec dark sparkles" id="christmas-day" style="position:relative;overflow:hidden">
-  <div class="sec-head"><p class="eyebrow rv">Friday 25 December</p><h2 class="rv d1">Christmas Day <em>at Latine</em></h2><p class="rv d2">Spend the day itself with us in Lancashire Court. Tables for two to eight can be booked online now. For a larger family table, call us or send an enquiry.</p></div>
+  <div class="sec-head"><p class="eyebrow rv">Friday 25 December</p><h2 class="rv d1">Christmas Day <em>at Latine</em></h2><p class="rv d2">We're open on Christmas Day, and there's no set menu you have to have. Book your table, then order à la carte or choose our Christmas menu.</p></div>
   <div class="sizes rv">
     <div><b>25 Dec</b><span>Open Christmas Day</span><p>We're open on Friday 25 December 2026.</p></div>
-    <div><b>2–8</b><span>Book online</span><p>Choose your time and reserve your table for Christmas Day.</p></div>
-    <div><b>9+</b><span>Larger tables</span><p>Call us or send an enquiry and we'll check availability for your group.</p></div>
-    <div><b>Call</b><span>020 3887 3126</span><p>Prefer to talk it through? Our team will help you book.</p></div>
+    <div><b>À la carte</b><span>Order as you like</span><p>Crudo, oysters, starters, mains and sides from our menu.</p></div>
+    <div><b>£{xm["price"]}</b><span>{esc(xm["title"])}</span><p>Our Christmas set menu, if you'd like the full occasion.</p></div>
+    <div><b>2–8</b><span>Book online</span><p>For nine or more, call <a href="tel:+442038873126" style="border-bottom:1px solid">020 3887 3126</a> or send an enquiry.</p></div>
   </div>
   <div style="text-align:center;margin-top:50px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap" class="rv">{xbook}<a class="btn btn-line" href="#enquire" data-occasion="Christmas Day">Enquire for a larger table</a></div>
-</section>
-<section class="sec" id="menu">
-''' + f'''<div class="sec-head"><p class="eyebrow rv">Christmas menu</p><h2 class="rv d1">Menu <em>Gran Latine</em></h2><p class="rv d2">Our Christmas menu, served in the restaurant and for private parties in El Cielo.</p></div>
-''' + christmas_menu(P) + f'''
+  <div class="sec-head" id="menu" style="margin-top:clamp(90px,10vw,140px)"><p class="eyebrow rv">Christmas Day menus</p><h2 class="rv d1">Two ways to <em>dine</em></h2><p class="rv d2">Choose à la carte or the {esc(xm["title"])} at £{xm["price"]} per person. Either way, you book the same table.</p></div>
+  <div class="xm-duo">{alacarte_card(P)}{set_menu_card(xm, 'Christmas Day · set menu')}</div>
   <div style="text-align:center;margin-top:50px" class="rv">{xbook}</div>
-  <div class="ny-teaser rv"><p class="eyebrow">And then, New Year</p><p>Two festive menus for seeing in the New Year, at £75 and £120 per person.</p><a class="btn btn-line" href="{P}new-year/">New Year at Latine</a></div>
+</section>
+<section class="band band3 parallax" aria-label="From the kitchen at Latine">
+  <div class="b3"><img src="{P}images/tuna-tiradito.jpg" alt="Tuna tiradito with coconut cream" loading="lazy"></div>
+  <div class="b3"><img src="{P}images/beef-fillet.jpg" alt="Chargrilled beef fillet" loading="lazy"></div>
+  <div class="b3"><img src="{P}images/escargots.jpg" alt="Escargots in chimichurri butter" loading="lazy"></div>
+  <div class="band-cap rv"><span class="eyebrow">From the kitchen</span></div>
 </section>
 <section class="sec dark sparkles" id="parties" style="position:relative;overflow:hidden">
   <div class="sec-head"><p class="eyebrow rv">Christmas parties &amp; festive dining</p><h2 class="rv d1">However you <em>gather</em></h2><p class="rv d2">From a table for two after Bond Street to taking over a whole floor with your team, there's a Latine Christmas for every occasion.</p></div>
@@ -868,14 +890,16 @@ def christmas(P):
   <div class="sec-head"><p class="eyebrow rv">Questions</p><h2 class="rv d1">Christmas <em>FAQs</em></h2></div>
 ''' + faq([
         ('Is Latine open on Christmas Day?', 'Yes. Latine is open on Christmas Day, Friday 25 December 2026. Book a table online or call us on 020 3887 3126.'),
+        ('Do we have to order a set menu on Christmas Day?', f'No. On Christmas Day you can order from our à la carte menu, or choose the {xm["title"]} at £{xm["price"]} per person. Book your table and choose what suits you.'),
         ('How do I book a table for Christmas Day?', 'Tables for two to eight guests can be booked online for Friday 25 December 2026. For nine or more, call us on 020 3887 3126 or send an enquiry and we\'ll check availability for your group.'),
-        ('What is the Christmas menu at Latine?', f'Our Christmas menu is the {xm["title"]}, at £{xm["price"]} per person. Prices include VAT, and a discretionary 13.5% service charge is added to the bill.'),
+        ('What is the Christmas menu at Latine?', f'Our Christmas set menu is the {xm["title"]}, at £{xm["price"]} per person. Prices include VAT, and a discretionary 13.5% service charge is added to the bill.'),
         ('How do I book a Christmas party?', 'Use the enquiry form above, call us on 020 3887 3126 or email contact@latinemayfair.com with your date, numbers and occasion. Our events team will come back with availability and menus.'),
         ('How many people can you host?', 'Up to 8 guests can book online. For 9–14 we\'ll set a large table in the restaurant; El Cielo, our private room, seats up to 20 or holds over 40 for a standing reception.'),
         ('Do festive bookings need a deposit?', 'For larger bookings, private dining and special events we may ask for card details through a secure payment link to secure your reservation. Terms are confirmed at the time of booking.'),
         ('Can you cater for dietary requirements?', 'Yes. Let us know about any dietary requirements or allergies when you enquire, and remind our team on arrival.'),
         ('Can we stay on after dinner?', 'Yes. La Candela on the first floor turns into a lounge with DJs, cocktails and Champagne as the evening goes on, perfect for carrying on the party.'),
-    ]) + '''
+    ]) + f'''
+  <div class="ny-teaser rv" style="margin-top:70px"><p class="eyebrow">And then, New Year</p><p>Two festive menus for seeing in the New Year, at £75 and £120 per person.</p><a class="btn btn-line" href="{P}new-year/">New Year at Latine</a></div>
 </section>
 '''
 
@@ -1121,7 +1145,7 @@ def llms_txt():
 
 ## Christmas 2026
 - Christmas menu "{xm['title']}": £{xm['price']} per person. {xmas}
-- Open on Christmas Day, Friday 25 December 2026
+- Open on Christmas Day, Friday 25 December 2026: order from the à la carte menu or choose the Menu Gran Latine set menu (£120 per person); book online
 - Private Christmas parties in El Cielo (20 seated, 40+ standing); larger tables in the restaurant on request
 - Details and enquiries: {SITE}christmas/
 
@@ -1135,7 +1159,7 @@ def llms_txt():
 - [The Restaurant]({SITE}the-restaurant/): terrace, dining room, crudo bar and La Candela
 - [Menus]({SITE}our-menu/): à la carte, set lunch, desserts, cocktails, wine, spirits and the Christmas menu, with prices
 - [Private Dining]({SITE}private-dining-room/): El Cielo private dining room, capacities and enquiry form
-- [Christmas]({SITE}christmas/): open on Christmas Day (book online), Christmas menu, Christmas parties and enquiry form
+- [Christmas]({SITE}christmas/): open on Christmas Day with the à la carte menu or the Christmas set menu (book online), Christmas parties and enquiry form
 - [New Year]({SITE}new-year/): the two New Year festive menus and enquiry form
 - [Gallery]({SITE}portfolio-gallery/): photographs of the restaurant and food
 - [About]({SITE}about-us/): the concept, the history of Lancashire Court and the team
@@ -1182,7 +1206,7 @@ if __name__ == '__main__':
     page('the-restaurant/', 'The Restaurant, Crudo Bar & La Candela | Latine Mayfair', 'Inside Latine Mayfair: a terrace in Lancashire Court, a marble crudo bar, the dining room and La Candela, the first-floor cocktail lounge with DJs.', restaurant, 'the-restaurant', og='2026/09/Restaurant-1-scaled.jpg', crumb='The Restaurant')
     page('our-menu/', 'Menus & Prices: À la Carte, Lunch, Cocktails | Latine Mayfair', 'Latine Mayfair menus with prices: ceviche, tiradito and oysters, mains from the grill, set lunch from £29, cocktails, wine and the Christmas menu.', menus, 'our-menu', og='photos/duck-magret-wide.jpg', crumb='Menus')
     page('private-dining-room/', 'Private Dining Room in Mayfair | El Cielo at Latine', 'El Cielo, Latine\'s private dining room in Mayfair near Bond Street: up to 20 seated or 40+ standing, with tailored menus for dinners and parties.', private, 'private-dining-room', og='2026/09/PDR6-scaled.jpg', crumb='Private Dining')
-    page('christmas/', 'Open Christmas Day in Mayfair | Christmas at Latine', 'Latine Mayfair is open on Christmas Day, Friday 25 December 2026. Book a table online, see the £120 Christmas menu or plan a private party in El Cielo.', christmas, 'christmas', og='2026/09/PDR1-scaled.jpg', crumb='Christmas')
+    page('christmas/', 'Christmas Day in Mayfair | Open 25 December | Latine', 'Latine Mayfair is open on Christmas Day, Friday 25 December 2026. Order à la carte or choose the £120 Menu Gran Latine. Book your table online.', christmas, 'christmas', og='2026/09/PDR1-scaled.jpg', crumb='Christmas')
     page('new-year/', 'New Year in Mayfair | Festive Menus at Latine', 'New Year at Latine Mayfair: two festive menus at £75 and £120 per person, with oysters, Champagne and La Candela upstairs. Book a table or enquire for a group.', newyear, 'new-year', og='2026/09/PDR2-scaled.jpg', crumb='New Year')
     page('portfolio-gallery/', 'Gallery | Latine Mayfair Restaurant, London', 'Inside Latine Mayfair: the dining room, crudo bar, La Candela, El Cielo private dining room, terrace and food.', gallery, 'portfolio-gallery', plain=True, crumb='Gallery')
     page('about-us/', 'About Latine | French–Latin Restaurant in Mayfair, London', 'The story of Latine Mayfair: French culinary tradition meets Latin American flavour in a historic mews off Bond Street. Meet the team.', about, 'about-us', og='2026/05/LATINE-restautant-1024x684.png', crumb='About')
